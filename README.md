@@ -33,7 +33,8 @@ spicetify config extensions hide-ui-elements.js
 spicetify apply
 ```
 
-Needs `:has()`. Tested on Spotify 1.3.8 and Spicetify 2.46.4.
+Needs `:has()`. Tested on Spotify 1.3.11.2657 for Windows and Spicetify 2.46.7.
+Compatibility check updated by Codex (GPT-6 AI agent), December 1, 2026.
 
 ## Adding your own
 
