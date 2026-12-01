@@ -1,7 +1,9 @@
 # Commits and releases
 
+Updated by Codex (GPT-6 AI agent), December 1, 2026.
+
 Notable changes go in [CHANGELOG.md](CHANGELOG.md); use
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) categories: Added,
+[Keep a Changelog](https://keepachangelog.com/en/2.0.0/) categories: Added,
 Changed, Deprecated, Removed, Fixed and Security. Keep an Unreleased section,
 omit empty categories, and write changes for users rather than copying git logs.
 Preserve historical entries and dates.
@@ -29,16 +31,24 @@ When merging, preserve the validated title as the squash commit subject.
 
 ## Semantic Versioning
 
-The version source is .cz.toml, currently `1.3.1`.
-This is a development/configuration baseline, not a declaration of a new release.
-Only existing release tags and dated release notes establish published history.
+The version source is `.cz.toml`. Read the current version with
+`uvx --from commitizen==4.19.2 cz version --project`; avoid copying it into
+release instructions where it can become stale. Published release tags and
+dated changelog entries establish release history.
 
-Extension behavior and supported integration/configuration form the contract. Commitizen keeps the existing @version header synchronized with its configuration, starting at the already released 1.3.1. The existing release workflow still publishes only on an explicitly pushed tag or manual dispatch.
+Extension behavior and supported integration/configuration form the contract.
+Commitizen keeps the `@version` header in `hide-ui-elements.js` synchronized with
+its configuration. The release workflow publishes only on an explicitly pushed
+tag or manual dispatch.
 
 For numbered releases, choose MAJOR for incompatible contract changes, MINOR for
 compatible features, and PATCH for compatible fixes. While below 1.0.0, the
 interface is experimental; document breaking changes and deliberately choose the
 next version. A release never changes the meaning of an already published version.
+
+Documentation-only corrections and compatibility checks that require no extension
+changes do not require a version bump. Record notable changes under Unreleased;
+routine wording corrections can stay in `docs:` commits.
 
 ## Prepare an approved release
 
@@ -50,10 +60,8 @@ uvx --from commitizen==4.19.2 cz bump --increment PATCH --dry-run --check-consis
 uvx --from commitizen==4.19.2 cz bump --increment PATCH --version-files-only --check-consistency
 ```
 
-Use MINOR or MAJOR when appropriate. For the first deliberately numbered release,
-pass its chosen version instead of `--increment PATCH`. If that first version
-already matches the baseline, skip the bump and prepare its dated release notes. The version-files-only
-command changes files without creating a commit or tag. Review the diff.
+Use MINOR or MAJOR when appropriate. The version-files-only command changes files
+without creating a commit or tag. Review the diff.
 
 Move only shipped Unreleased notes into `## [X.Y.Z] - YYYY-MM-DD` with the actual
 release date, newest first; retain pending work in Unreleased. Add/update comparison
